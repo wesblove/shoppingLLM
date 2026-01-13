@@ -14,7 +14,7 @@ Expected plan format:
 import networkx as nx
 import matplotlib.pyplot as plt
 from pathlib import Path
-from storeGraph import build_store_graph, find_shortest_path
+from src.storeGraph import build_store_graph, find_shortest_path
 
 #json_path = Path(__file__).resolve().parent.parent / "data" /"storeMap.json"
 
@@ -55,7 +55,7 @@ def draw_path(G: nx.Graph, path):
 
 
 # --------------------------------------------------
-def execute_plan(plan: dict):
+def execute_plan(plan: dict, show_plot: bool = False):
     """Execute the route plan exactly as provided by the LLM."""
     G = build_store_graph()
     remove_avoids(G, plan.get("avoid", []))
@@ -88,7 +88,8 @@ def execute_plan(plan: dict):
             # If distance isn't numeric for some reason, ignore but warn
             pass
 
-    draw_path(G, path)
+    if show_plot:
+        draw_path(G, path)
     return path, total_distance
 
 

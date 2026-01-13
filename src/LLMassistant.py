@@ -13,9 +13,13 @@
 import json
 from openai import OpenAI
 from pathlib import Path
-from dataExtract import extract_known_items, extract_graph_structure
-from storeGraph import build_store_graph, find_section_by_item
-from pathFinder import execute_plan
+from src.dataExtract import extract_known_items, extract_graph_structure
+from src.storeGraph import build_store_graph, find_section_by_item
+from src.pathFinder import execute_plan
+from dotenv import load_dotenv
+load_dotenv()
+
+json_path = Path(__file__).resolve().parent.parent / "data" / "storeMap.json"
 
 
 class LLMAssistant:
@@ -134,7 +138,7 @@ class LLMAssistant:
         """
         Step 4: Pass the plan to pathFinder for execution.
         """
-        path, total_distance = execute_plan(plan)
+        path, total_distance = execute_plan(plan, show_plot=False)
         if self.debug:
             print("Path executed:", path)
             print("Total distance:", total_distance)
@@ -172,7 +176,7 @@ class LLMAssistant:
 # --------------------------------------------------
 
 if __name__ == "__main__":
-    json_path = Path(__file__).resolve().parent.parent / "data" /"storeMap.json"
+    # json_path = Path(__file__).resolve().parent.parent / "data" /"storeMap.json"
     assistant = LLMAssistant(debug=True)
     user_text = input("Enter grocery instructions: ")
     result = assistant.run_session(user_text)
